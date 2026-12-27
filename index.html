@@ -22,11 +22,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}.A{background:var(--a);color:var(--ai)}.B{background:var(--b);color:var(--bi)}
 /* login */
 #login{min-height:100%;display:grid;align-content:center;background:var(--a);color:#fff;padding:32px 0}
-#login form{display:grid;gap:12px;margin-top:28px;max-width:380px}#login h1{font-size:44px;line-height:1.05;font-weight:800}
+#login form{display:grid;gap:12px;margin-top:28px;max-width:380px}#login .cas{display:block;width:min(270px,72%);height:auto;margin-bottom:18px}#login h1{font-size:44px;line-height:1.05;font-weight:800}
 #login input{width:100%;min-height:50px;border:0;border-radius:12px;padding:0 14px;background:#fff;color:#141726}#login label{font-weight:600}#login .btn{background:var(--y);color:var(--yi)}#login .lk{color:#fff;text-decoration:underline}
 /* topo */
 header{background:var(--a);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 0}
-header .r{display:flex;align-items:center;gap:10px;justify-content:space-between}header h1{font-size:22px;font-weight:800}
+header .r{display:flex;align-items:center;gap:10px;justify-content:space-between}header h1{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}header h1 img{border-radius:12px}
 header .r button{color:#fff;font-weight:600;border-radius:99px;padding:0 14px;background:#ffffff26}
 .demo{background:var(--y);color:var(--yi);font-size:14px;padding:8px 0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;scrollbar-width:none}.chips button{flex:none;border-radius:99px;padding:0 16px;font-weight:600}
@@ -42,7 +42,7 @@ main{padding:0 0 calc(110px + env(safe-area-inset-bottom))}
 .cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0}.cat div{grid-column:1/-1;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.cat i{display:block;height:100%;background:var(--act);border-radius:5px}
 .day{font-size:14px;font-weight:600;color:var(--mut);padding:16px 0 2px}
 .it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
-.it .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px}.it .d{font-weight:600;overflow-wrap:anywhere}.it .v{text-align:right;font-weight:800}
+.it .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px}.av img{width:100%;height:100%;border-radius:12px;display:block}.dot.fc{width:26px;height:26px;vertical-align:middle;border-radius:8px}.emp .cas{display:block;width:150px;height:auto;margin:0 auto 12px}.it .d{font-weight:600;overflow-wrap:anywhere}.it .v{text-align:right;font-weight:800}
 .it .av.P{background:var(--y);color:var(--yi)}
 .emp{background:var(--soft);border-radius:14px;padding:22px;margin-top:14px}
 .srch{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;margin-top:16px}
@@ -61,12 +61,12 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--act)}.g2{display
 #toast{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;min-height:50px;z-index:9}#toast button{font-weight:800;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<section id="login" hidden><div class="w"><h1>Nossa Conta</h1><p>Quem pagou, quanto foi e quem acerta com quem.</p>
+<section id="login" hidden><div class="w"><img class="cas" src="casal.png" alt="Ilustração do casal" width="720" height="666"><h1>Nossa Conta</h1><p>Quem pagou, quanto foi e quem acerta com quem.</p>
 <form id="fl"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required><label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" required>
 <button class="btn">Entrar</button><button type="button" class="lk" id="esq">Esqueci a senha</button><p id="le" role="alert"></p></form></div></section>
 <p id="load" class="w" style="padding-top:40px">Carregando…</p>
 <div id="app" hidden><div class="demo" id="demo" hidden><div class="w">Demonstração com dados fictícios. Nada fica salvo.</div></div>
-<header><div class="w"><div class="r"><h1>Nossa Conta</h1><button id="eu"></button></div><div class="chips" id="chips"></div></div></header>
+<header><div class="w"><div class="r"><h1><img src="icon-192.png" alt="" width="42" height="42">Nossa Conta</h1><button id="eu"></button></div><div class="chips" id="chips"></div></div></header>
 <main id="main"></main>
 <nav><div class="w"><button data-t="inicio">Início</button><button data-t="lista">Gastos</button><button class="add" id="add" aria-label="Novo gasto">+</button><button data-t="viagens">Viagens</button><button data-t="meus">Só meus</button></div></nav></div>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
@@ -81,7 +81,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const dia=s=>s===hoje()?'Hoje':cap(dt(s).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''));
 const curto=s=>dt(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 const CATS=['Mercado','Restaurante','Casa','Transporte','Hospedagem','Lazer','Saúde','Compras','Presente','Outros'];
-const M=DEMO?{a:'Lucas',b:'Gabriela'}:C.membros,ID=Object.keys(M),nome=u=>M[u]||'?',cls=u=>u===ID[0]?'A':'B',outro=u=>ID.find(x=>x!==u);
+const M=DEMO?{a:'Lucas',b:'Gabriela'}:C.membros,ID=Object.keys(M),nome=u=>M[u]||'?',cls=u=>u===ID[0]?'A':'B',rosto=u=>`<img src="rosto-${cls(u).toLowerCase()}.png" alt="${esc(M[u])}">`,outro=u=>ID.find(x=>x!==u);
 const D={gastos:[],acertos:[],viagens:[],meus:[]};
 let me=ID[0],tab='inicio',ctx='tudo',mes=hoje().slice(0,7),todo=false,q='',db,offs=[],toastT;
 const lista=g=>g==='dia'?'Dia a dia':(D.viagens.find(v=>v.id===g)?.nome||'Viagem');
@@ -112,13 +112,13 @@ const cats=l=>{const m={};l.forEach(x=>m[x.cat]=(m[x.cat]||0)+x.valor);const o=O
  return o.map(([c,v])=>`<div class="cat"><span>${esc(c)}</span><b class="num">${R(v)}</b><div><i style="width:${v/mx*100}%"></i></div></div>`).join('')};
 const divide=x=>{const m=modoDe(x);return m==='meio'?'dividido 50/50':m==='outra'?`${nome(ID[0])} ${Math.round(x.partes[ID[0]]/x.valor*100)}%, ${nome(ID[1])} ${Math.round(x.partes[ID[1]]/x.valor*100)}%`:'100% de '+nome(m)};
 const item=(x,n='gastos')=>n==='acertos'?`<button class="it" data-ac="${esc(x.id)}"><span class="av P">↔</span><span><span class="d">Acerto: ${esc(nome(x.de))} para ${esc(nome(x.para))}</span><br><span class="mut sm">${esc(lista(x.grupo))}</span></span><span class="v num">${R(x.valor)}</span></button>`
- :`<button class="it" data-ed="${esc(x.id)}" data-n="${n}"><span class="av ${cls(n==='meus'?me:x.pagador)}">${esc(nome(n==='meus'?me:x.pagador)[0])}</span><span><span class="d">${esc(x.desc||x.cat)}</span><br><span class="mut sm">${esc(n==='meus'?x.cat:nome(x.pagador)+' pagou, '+divide(x))}</span></span><span class="v num">${R(x.valor)}</span></button>`;
+ :`<button class="it" data-ed="${esc(x.id)}" data-n="${n}"><span class="av ${cls(n==='meus'?me:x.pagador)}">${rosto(n==='meus'?me:x.pagador)}</span><span><span class="d">${esc(x.desc||x.cat)}</span><br><span class="mut sm">${esc(n==='meus'?x.cat:nome(x.pagador)+' pagou, '+divide(x))}</span></span><span class="v num">${R(x.valor)}</span></button>`;
 const dias=l=>{let u='';return ord(l).map(x=>(x.data!==u?`<p class="day">${esc(dia(u=x.data))}</p>`:'')+item(x,x.de?'acertos':x.pagador?'gastos':'meus')).join('')};
 const per=()=>ehV()&&tab!=='meus'?'':`<div class="per"><button class="ar" data-m="-1" aria-label="Mês anterior" ${todo?'disabled style="opacity:.3"':''}>‹</button><button data-todo>${todo?'Todo o período':esc(cap(dt(mes+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'})))}</button><button class="ar" data-m="1" aria-label="Próximo mês" ${todo?'disabled style="opacity:.3"':''}>›</button></div><p class="mut sm" style="text-align:center;margin-top:-8px">Toque no mês para ver ${todo?'só um mês':'todo o período'}</p>`;
-const vazio=(t,p)=>`<div class="emp"><b>${t}</b><p class="mut">${p}</p></div>`;
+const vazio=(t,p)=>`<div class="emp"><img class="cas" src="casal.png" alt=""><b>${t}</b><p class="mut">${p}</p></div>`;
 function inicio(){const l=sel(),t=som(l),pg=ID.map(u=>som(l.filter(x=>x.pagador===u))),s=saldo(ctx),dev=s>0?ID[1]:ID[0],pc=t?pg[0]/t*100:50;
  return `<div class="w">${per()}<p class="mut" style="margin-top:14px">${ehV()?'Total da viagem':'Vocês gastaram'}</p><p class="tot num">${R(t)}</p>
- <div class="two">${ID.map((u,i)=>`<div><span><i class="dot ${cls(u)}"></i>${esc(nome(u))} pagou</span><b class="num">${R(pg[i])}</b></div>`).join('')}</div>
+ <div class="two">${ID.map((u,i)=>`<div><span><img class="dot fc" src="rosto-${cls(u).toLowerCase()}.png" alt=""><i class="dot ${cls(u)}"></i>${esc(nome(u))} pagou</span><b class="num">${R(pg[i])}</b></div>`).join('')}</div>
  <div class="bar" role="img" aria-label="${esc(nome(ID[0]))} pagou ${Math.round(pc)}% do total">${t?`<div class="A" style="width:${pc}%;${pc?'':'padding:0'}">${pc>=14?Math.round(pc)+'%':''}</div><div class="B" style="width:${100-pc}%;${pc<100?'':'padding:0'}">${pc<=86?100-Math.round(pc)+'%':''}</div>`:''}<i></i></div></div>
  <div class="sal"><div class="w"><div>${s?`<span>Para ficarem quites${ctx==='tudo'?'':' em '+esc(lista(ctx))}</span><strong>${esc(nome(dev))} passa ${R(Math.abs(s))} para ${esc(nome(outro(dev)))}</strong><span class="sm">Considera tudo que ainda não foi acertado.</span>`:'<strong>Vocês estão quites</strong><span>Nada a acertar.</span>'}</div>${s?'<button class="btn" data-acertar>Acertar contas</button>':''}</div></div>
  <div class="w">${l.length?`<section class="sec"><h2>Onde foi o dinheiro</h2>${cats(l)}</section><section class="sec"><div class="h"><h2>Últimos gastos</h2><button data-ir="lista" style="color:var(--act);font-weight:600">Ver todos</button></div>${ord(l).slice(0,4).map(x=>item(x)).join('')}</section>`:vazio('Nenhum gasto aqui ainda','Toque no + para lançar o primeiro.')}</div>`}
